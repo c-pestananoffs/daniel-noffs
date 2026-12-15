@@ -66,7 +66,7 @@
   function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
 
   // Envia evento só se houve consentimento (evita fila crescendo sem uso)
-  var PIXEL_EVENTS = { click_whatsapp: 'Contact', quiz_complete: 'Lead', click_product: 'InitiateCheckout' };
+  var PIXEL_EVENTS = { click_whatsapp: 'Contact', quiz_complete: 'Lead', click_product: 'InitiateCheckout', click_agendamento: 'Schedule' };
   function track(name, params) {
     if (getConsent() !== 'granted') return;
     gtag('event', name, params || {});
@@ -139,6 +139,11 @@
         cta_text: (a.innerText || '').trim().slice(0, 40),
         link_location: sectionOf(a)
       });
+      return;
+    }
+    // Aula experimental (página de agendamento do Google Agenda)
+    if (href.indexOf('calendar.app.google') > -1 || href.indexOf('calendar.google.com') > -1) {
+      track('click_agendamento', { cta_id: a.id || 'link_agendamento', link_location: sectionOf(a), page_type: page });
       return;
     }
     if (href.indexOf('instagram.com') > -1) { track('click_social', { network: 'instagram', link_location: sectionOf(a) }); return; }

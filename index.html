@@ -401,10 +401,17 @@
   }
 
   .hero-cta-row {
-    display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 18px 24px; flex-wrap: wrap;
     margin-top: 32px;
     animation: fadeUp 0.7s 0.35s ease both;
   }
+  .hero-cta-label {
+    margin-top: 30px; margin-bottom: 0;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    letter-spacing: 0.04em; color: rgba(255,255,255,0.72);
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-msg .hero-cta-label + .hero-cta-row { margin-top: 14px; }
 
   #hero-cta {
     display: inline-block;
@@ -434,6 +441,22 @@
   #hero-cta:active {
     transform: translateY(4px);
     box-shadow: 0 0px 0 #a87200, 0 2px 6px rgba(0,0,0,0.4), 0 0 20px 6px rgba(255,207,5,0.5);
+  }
+
+  /* Botão secundário: aula experimental (página de agendamento do Google Agenda) */
+  .btn-trial {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: rgba(21,19,16,0.35); color: var(--white);
+    border: 1.5px solid var(--yellow);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+    padding: 15px 34px; white-space: nowrap; border-radius: 2px;
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+  }
+  .btn-trial:hover { background: var(--yellow); color: #151310; transform: translateY(-2px); }
+  .btn-trial svg { width: 16px; height: 16px; flex-shrink: 0; }
+  @media (max-width: 600px) {
+    .btn-trial { padding: 15px 22px; letter-spacing: 0.12em; }
   }
 
   .hero-scroll-hint {
@@ -635,7 +658,10 @@
   /* Especialidades: 4 cards em 1 linha, grandes e em largura cheia */
   .hscroll-on #training .container { max-width: none; padding-left: 4vw; padding-right: 4vw; }
   .hscroll-on #training .training-grid { grid-template-columns: repeat(4, 1fr); }
-  .hscroll-on #training .training-card { aspect-ratio: auto; height: 64vh; opacity: 0; }
+  .hscroll-on #training .training-card { aspect-ratio: auto; height: 56vh; opacity: 0; }
+  /* cabeçalho mais compacto no modo horizontal, pra o título não ser cortado em telas mais baixas */
+  .hscroll-on #training .eyebrow { margin-bottom: 10px; }
+  .hscroll-on #training .section-title { font-size: clamp(32px, 4.2vw, 54px); margin-bottom: 22px; }
 
   /* Mobile / telas de toque (sem hover): texto sempre visível + película de leitura */
   @media (hover: none) {
@@ -975,6 +1001,12 @@
   .btn-wpp:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(37,211,102,0.5); }
   .btn-wpp svg { width: 24px; height: 24px; flex-shrink: 0; }
 
+  #cta-final .cta-actions {
+    display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; gap: 16px;
+  }
+  #cta-final .btn-trial { font-size: 14px; letter-spacing: 0.08em; padding: 20px 36px; }
+  #cta-final .btn-trial svg { width: 22px; height: 22px; }
+
   .cta-social-link {
     display: inline-flex; align-items: center; gap: 8px;
     margin-top: 24px; font-size: 13px;
@@ -1112,6 +1144,7 @@
     .digital-strip-links { flex-direction: column; }
     .btn-digital { flex: none; width: 100%; }
     .btn-wpp { padding: 18px 28px; font-size: 14px; width: 100%; justify-content: center; }
+    #cta-final .btn-trial { padding: 18px 28px; font-size: 14px; width: 100%; white-space: normal; }
   }
 
   /* prefers-reduced-motion */
@@ -1373,8 +1406,13 @@
       <div class="hero-msg-inner">
         <h2 class="hm-headline" data-i18n="hero_headline">Seu corpo, seus objetivos.<br><em>Um treino feito para você.</em></h2>
         <p class="hm-sub" data-i18n="hero_sub">Personal Trainer com acompanhamento individualizado, presencial no ABC Paulista ou online para onde você estiver, no Brasil ou no exterior.</p>
+        <p class="hero-cta-label" data-i18n="hero_cta_label">Escolha como quer começar seu treinamento:</p>
         <div class="hero-cta-row">
-          <a id="hero-cta" href="diagnostico.html" data-i18n="cta_schedule">Agendar consultoria</a>
+          <a id="hero-cta" href="diagnostico.html" data-i18n="hero_cta_consultoria">Consultoria online</a>
+          <a class="btn-trial" id="hero-trial" href="https://calendar.app.google/BgynngEF9CNibMNm9" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg>
+            <span data-i18n="hero_cta_experimental">Aula experimental presencial</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1632,12 +1670,18 @@
   <div class="container">
     <span class="eyebrow reveal" data-i18n="cf_eyebrow">Próximo passo</span>
     <h2 class="section-title reveal" data-delay="80" data-i18n="cf_title">SEU PRÓXIMO PASSO<br><em>COMEÇA AQUI.</em></h2>
-    <p class="cta-sub reveal" data-delay="160" data-i18n="cf_sub">Me envie uma mensagem no WhatsApp e vamos conversar sobre como posso te ajudar a evoluir.</p>
+    <p class="cta-sub reveal" data-delay="160" data-i18n="cf_sub">Me envie uma mensagem no WhatsApp ou agende uma aula experimental e vamos conversar sobre como posso te ajudar a evoluir.</p>
 
-    <a class="btn-wpp reveal" data-delay="240" data-wa="geral" href="https://wa.me/5511927976943?text=Ol%C3%A1%20Daniel%21%20Cheguei%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos.%20%F0%9F%94%A5" target="_blank">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.846L0 24l6.337-1.508A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 01-5.015-1.378l-.36-.214-3.732.888.939-3.634-.235-.374A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
-      <span data-i18n="cf_btn">Conversar com Daniel</span>
-    </a>
+    <div class="cta-actions">
+      <a class="btn-wpp reveal" data-delay="240" data-wa="geral" href="https://wa.me/5511927976943?text=Ol%C3%A1%20Daniel%21%20Cheguei%20pelo%20seu%20site%20e%20quero%20saber%20mais%20sobre%20os%20treinos.%20%F0%9F%94%A5" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.846L0 24l6.337-1.508A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.81 9.81 0 01-5.015-1.378l-.36-.214-3.732.888.939-3.634-.235-.374A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        <span data-i18n="cf_btn">Conversar com Daniel</span>
+      </a>
+      <a class="btn-trial reveal" data-delay="280" id="cta-trial" href="https://calendar.app.google/BgynngEF9CNibMNm9" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg>
+        <span data-i18n="cta_trial">Agendar aula experimental</span>
+      </a>
+    </div>
 
     <br>
     <a class="cta-social-link reveal" data-delay="320" href="https://instagram.com/danielnoffspersonal" target="_blank">
@@ -2368,7 +2412,30 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
     pop.setAttribute('aria-hidden', 'true');
   }
 
-  if (!shown) setTimeout(openPop, 1500);
+  // Aparece depois de 20s na página ou quando a pessoa rola metade da página
+  // (o que vier primeiro), nunca com o aviso de cookies aberto, e só uma vez por visita.
+  let triggered = false;
+  function bannerOpen() { return !!document.getElementById('dn-consent'); }
+  function tryOpen() {
+    if (shown) return;
+    if (bannerOpen()) { setTimeout(tryOpen, 1000); return; }
+    shown = true;
+    window.removeEventListener('scroll', onScroll);
+    openPop();
+  }
+  function trigger() {
+    if (triggered) return;
+    triggered = true;
+    tryOpen();
+  }
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= 0.5) trigger();
+  }
+  if (!shown) {
+    setTimeout(trigger, 20000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   if (closeBtn) closeBtn.addEventListener('click', closePop);
   if (backdrop) backdrop.addEventListener('click', closePop);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
@@ -2436,7 +2503,7 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
 <!-- Seletor de idioma PT/EN -->
 <script>
 (function(){
-  var I18N = { pt: {"nav_home": "Início", "nav_about": "Sobre", "nav_specialties": "Especialidades", "nav_modalities": "Modalidades", "nav_testimonials": "Depoimentos", "cta_schedule": "Agendar consultoria", "hero_role": "Personal Trainer", "hero_headline": "Seu corpo, seus objetivos.<br><em>Um treino feito para você.</em>", "hero_sub": "Personal Trainer com acompanhamento individualizado, presencial no ABC Paulista ou online para onde você estiver, no Brasil ou no exterior.", "about_eyebrow": "Sobre o Daniel", "about_title": "Experiência, conhecimento e dedicação em cada treino.", "about_p1": "Sou profissional de Educação Física, formado pela Uniban (2005), com pós-graduação em Fisiologia do Exercício, Musculação e Treinamento de Força (2024).", "about_p2": "Há mais de 20 anos, ajudo pessoas a conquistarem mais força, disposição, autonomia e qualidade de vida, respeitando os objetivos e os limites de cada fase da vida.", "about_p3": "Treinos personalizados, com acompanhamento próximo e resultados construídos no seu ritmo.", "stat_years": "Anos na área", "stat_students": "Alunos atendidos", "stat_personal": "Personalizado", "tr_eyebrow": "Especialidades", "tr_title_1": "Treinamento para", "tr_title_2": "cada fase", "c1_tag": "Especialidade", "c1_title": "Público 50+", "c1_desc": "Treino pensado para quem quer mais autonomia, disposição e qualidade de vida, com segurança e evolução progressiva.", "c2_tag": "Resultado", "c2_title": "Força & Hipertrofia", "c2_desc": "Periodização individualizada para ganho de massa muscular e força, respeitando o seu ritmo e sua recuperação.", "c3_tag": "Emagrecimento", "c3_title": "Reeducação & Saúde", "c3_desc": "Treino inteligente aliado à reeducação do movimento, para quem quer perder peso com saúde e sem sacrifício.", "c4_tag": "Flexibilidade", "c4_title": "Ao Ar Livre & Online", "c4_desc": "Treino onde você estiver. Academia, condomínio, parque ou de casa, o acompanhamento não para.", "plans_eyebrow": "Modalidades", "plans_title": "Como posso<br>te atender", "plans_lead": "Cada modalidade tem um formato pensado para encaixar na sua rotina. Fale comigo para encontrar o melhor caminho.", "m1_name": "Presencial", "m1_title": "Personal Presencial", "m1_desc": "Atendimento individualizado em Santo André, São Caetano e região. Cada sessão é pensada para o seu objetivo naquele dia.", "m1_f1": "Treino 100% personalizado", "m1_f2": "Sessões de 60 minutos", "m1_f3": "Acompanhamento próximo e contínuo", "m1_f4": "Avaliação física inicial", "m1_btn": "Falar com Daniel", "m2_name": "Online · Brasil e exterior", "m2_title": "Consultoria Online", "m2_badge": "Treinos no app TecnoFit", "m2_desc": "Acompanhamento completo à distância. Você treina onde quiser, com orientação profissional e ajustes mensais.", "m2_f1": "Treino no app TecnoFit, com vídeos dos exercícios e seu histórico", "m2_f2": "Treino personalizado para academia, condomínio ou casa", "m2_f3": "Avaliação inicial + montagem do treino", "m2_f4": "Ajustes mensais conforme evolução", "m2_f5": "Suporte via WhatsApp (resposta em até 24h)", "m2_btn": "Começar agora", "how_eyebrow": "Processo", "how_title": "Como funciona", "s1_title": "Vamos conversar", "s1_desc": "Me conta sua rotina, seus objetivos e o que te travou até hoje. Esse papo vale mais do que qualquer ficha de anamnese.", "s2_title": "Entendemos seus objetivos", "s2_desc": "Faço uma avaliação completa do seu histórico, limitações e metas. Nada de treino genérico, entendo o que você realmente precisa.", "s3_title": "Seu treino ganha direção", "s3_desc": "Monto seu programa personalizado, com periodização, cadência, progressão de carga e adaptações para a sua realidade.", "s4_title": "Você evolui com orientação", "s4_desc": "Acompanho sua evolução, ajusto o que for preciso e fico do seu lado em cada fase. Você não precisa descobrir o caminho sozinho.", "test_eyebrow": "Resultados reais", "test_title": "O que dizem os alunos", "test_loading": "Carregando depoimentos...", "cf_eyebrow": "Próximo passo", "cf_title": "SEU PRÓXIMO PASSO<br><em>COMEÇA AQUI.</em>", "cf_sub": "Me envie uma mensagem no WhatsApp e vamos conversar sobre como posso te ajudar a evoluir.", "cf_btn": "Conversar com Daniel", "cf_insta": "Siga no Instagram · @danielnoffspersonal", "footer_privacy": "Política de privacidade", "footer_cookies": "Preferências de cookies", "wpp_status": "Online agora", "wpp_b1": "Olá! 👋 Sou o Daniel Noffs, personal trainer.", "wpp_b2": "Como posso te ajudar hoje?", "wpp_time": "agora", "wpp_placeholder": "Digite sua mensagem..."}, en: {"nav_home": "Home", "nav_about": "About", "nav_specialties": "Specialties", "nav_modalities": "Services", "nav_testimonials": "Testimonials", "cta_schedule": "Book a consultation", "hero_role": "Personal Trainer", "hero_headline": "Your body, your goals.<br><em>Training made for you.</em>", "hero_sub": "Personal trainer with individualized coaching, in person in the ABC Paulista region or online wherever you are in the world.", "about_eyebrow": "About Daniel", "about_title": "Experience, knowledge and dedication in every session.", "about_p1": "I'm a Physical Education professional, graduated from Uniban (2005), with a postgraduate degree in Exercise Physiology, Bodybuilding and Strength Training (2024).", "about_p2": "For over 20 years, I've helped people gain more strength, energy, autonomy and quality of life, respecting the goals and limits of each stage of life.", "about_p3": "Personalized training, with close guidance and results built at your own pace.", "stat_years": "Years in the field", "stat_students": "Students coached", "stat_personal": "Personalized", "tr_eyebrow": "Specialties", "tr_title_1": "Training for", "tr_title_2": "every stage", "c1_tag": "Specialty", "c1_title": "50+ Audience", "c1_desc": "Training designed for those who want more autonomy, energy and quality of life, with safety and progressive evolution.", "c2_tag": "Results", "c2_title": "Strength & Hypertrophy", "c2_desc": "Individualized periodization for muscle and strength gains, respecting your pace and recovery.", "c3_tag": "Weight loss", "c3_title": "Re-education & Health", "c3_desc": "Smart training combined with movement re-education, for those who want to lose weight healthily and without sacrifice.", "c4_tag": "Flexibility", "c4_title": "Outdoor & Online", "c4_desc": "Training wherever you are. Gym, condo, park or home, the coaching never stops.", "plans_eyebrow": "Services", "plans_title": "How I can<br>help you", "plans_lead": "Each option is designed to fit your routine. Talk to me to find the best path for you.", "m1_name": "In person", "m1_title": "In-Person Personal Training", "m1_desc": "Individualized coaching in Santo André, São Caetano and nearby areas. Each session is tailored to your goal for that day.", "m1_f1": "100% personalized training", "m1_f2": "60-minute sessions", "m1_f3": "Close, continuous guidance", "m1_f4": "Initial physical assessment", "m1_btn": "Talk to Daniel", "m2_name": "Online · Worldwide", "m2_title": "Online Coaching", "m2_badge": "Workouts on the TecnoFit app", "m2_desc": "Complete remote coaching. Train wherever you want, with professional guidance and monthly adjustments.", "m2_f1": "Workouts on the TecnoFit app, with exercise videos and your history", "m2_f2": "Personalized training for gym, condo or home", "m2_f3": "Initial assessment + program setup", "m2_f4": "Monthly adjustments as you progress", "m2_f5": "WhatsApp support (reply within 24h)", "m2_btn": "Start now", "how_eyebrow": "Process", "how_title": "How it works", "s1_title": "Let's talk", "s1_desc": "Tell me about your routine, your goals and what's held you back so far. This conversation is worth more than any intake form.", "s2_title": "We define your goals", "s2_desc": "I do a full assessment of your history, limitations and goals. No generic training, I understand what you really need.", "s3_title": "Your training gets direction", "s3_desc": "I build your personalized program, with periodization, cadence, load progression and adaptations for your reality.", "s4_title": "You evolve with guidance", "s4_desc": "I track your progress, adjust whatever's needed and stay by your side at every stage. You don't have to figure out the path alone.", "test_eyebrow": "Real results", "test_title": "What students say", "test_loading": "Loading testimonials...", "cf_eyebrow": "Next step", "cf_title": "YOUR NEXT STEP<br><em>STARTS HERE.</em>", "cf_sub": "Send me a message on WhatsApp and let's talk about how I can help you evolve.", "cf_btn": "Chat with Daniel", "cf_insta": "Follow on Instagram · @danielnoffspersonal", "footer_privacy": "Privacy policy", "footer_cookies": "Cookie preferences", "wpp_status": "Online now", "wpp_b1": "Hi! 👋 I'm Daniel Noffs, personal trainer.", "wpp_b2": "How can I help you today?", "wpp_time": "now", "wpp_placeholder": "Type your message..."} };
+  var I18N = { pt: {"nav_home": "Início", "nav_about": "Sobre", "nav_specialties": "Especialidades", "nav_modalities": "Modalidades", "nav_testimonials": "Depoimentos", "cta_schedule": "Agendar consultoria", "cta_trial": "Agendar aula experimental", "hero_cta_label": "Escolha como quer começar seu treinamento:", "hero_cta_consultoria": "Consultoria online", "hero_cta_experimental": "Aula experimental presencial", "hero_role": "Personal Trainer", "hero_headline": "Seu corpo, seus objetivos.<br><em>Um treino feito para você.</em>", "hero_sub": "Personal Trainer com acompanhamento individualizado, presencial no ABC Paulista ou online para onde você estiver, no Brasil ou no exterior.", "about_eyebrow": "Sobre o Daniel", "about_title": "Experiência, conhecimento e dedicação em cada treino.", "about_p1": "Sou profissional de Educação Física, formado pela Uniban (2005), com pós-graduação em Fisiologia do Exercício, Musculação e Treinamento de Força (2024).", "about_p2": "Há mais de 20 anos, ajudo pessoas a conquistarem mais força, disposição, autonomia e qualidade de vida, respeitando os objetivos e os limites de cada fase da vida.", "about_p3": "Treinos personalizados, com acompanhamento próximo e resultados construídos no seu ritmo.", "stat_years": "Anos na área", "stat_students": "Alunos atendidos", "stat_personal": "Personalizado", "tr_eyebrow": "Especialidades", "tr_title_1": "Treinamento para", "tr_title_2": "cada fase", "c1_tag": "Especialidade", "c1_title": "Público 50+", "c1_desc": "Treino pensado para quem quer mais autonomia, disposição e qualidade de vida, com segurança e evolução progressiva.", "c2_tag": "Resultado", "c2_title": "Força & Hipertrofia", "c2_desc": "Periodização individualizada para ganho de massa muscular e força, respeitando o seu ritmo e sua recuperação.", "c3_tag": "Emagrecimento", "c3_title": "Reeducação & Saúde", "c3_desc": "Treino inteligente aliado à reeducação do movimento, para quem quer perder peso com saúde e sem sacrifício.", "c4_tag": "Flexibilidade", "c4_title": "Ao Ar Livre & Online", "c4_desc": "Treino onde você estiver. Academia, condomínio, parque ou de casa, o acompanhamento não para.", "plans_eyebrow": "Modalidades", "plans_title": "Como posso<br>te atender", "plans_lead": "Cada modalidade tem um formato pensado para encaixar na sua rotina. Fale comigo para encontrar o melhor caminho.", "m1_name": "Presencial", "m1_title": "Personal Presencial", "m1_desc": "Atendimento individualizado em Santo André, São Caetano e região. Cada sessão é pensada para o seu objetivo naquele dia.", "m1_f1": "Treino 100% personalizado", "m1_f2": "Sessões de 60 minutos", "m1_f3": "Acompanhamento próximo e contínuo", "m1_f4": "Avaliação física inicial", "m1_btn": "Falar com Daniel", "m2_name": "Online · Brasil e exterior", "m2_title": "Consultoria Online", "m2_badge": "Treinos no app TecnoFit", "m2_desc": "Acompanhamento completo à distância. Você treina onde quiser, com orientação profissional e ajustes mensais.", "m2_f1": "Treino no app TecnoFit, com vídeos dos exercícios e seu histórico", "m2_f2": "Treino personalizado para academia, condomínio ou casa", "m2_f3": "Avaliação inicial + montagem do treino", "m2_f4": "Ajustes mensais conforme evolução", "m2_f5": "Suporte via WhatsApp (resposta em até 24h)", "m2_btn": "Começar agora", "how_eyebrow": "Processo", "how_title": "Como funciona", "s1_title": "Vamos conversar", "s1_desc": "Me conta sua rotina, seus objetivos e o que te travou até hoje. Esse papo vale mais do que qualquer ficha de anamnese.", "s2_title": "Entendemos seus objetivos", "s2_desc": "Faço uma avaliação completa do seu histórico, limitações e metas. Nada de treino genérico, entendo o que você realmente precisa.", "s3_title": "Seu treino ganha direção", "s3_desc": "Monto seu programa personalizado, com periodização, cadência, progressão de carga e adaptações para a sua realidade.", "s4_title": "Você evolui com orientação", "s4_desc": "Acompanho sua evolução, ajusto o que for preciso e fico do seu lado em cada fase. Você não precisa descobrir o caminho sozinho.", "test_eyebrow": "Resultados reais", "test_title": "O que dizem os alunos", "test_loading": "Carregando depoimentos...", "cf_eyebrow": "Próximo passo", "cf_title": "SEU PRÓXIMO PASSO<br><em>COMEÇA AQUI.</em>", "cf_sub": "Me envie uma mensagem no WhatsApp ou agende uma aula experimental e vamos conversar sobre como posso te ajudar a evoluir.", "cf_btn": "Conversar com Daniel", "cf_insta": "Siga no Instagram · @danielnoffspersonal", "footer_privacy": "Política de privacidade", "footer_cookies": "Preferências de cookies", "wpp_status": "Online agora", "wpp_b1": "Olá! 👋 Sou o Daniel Noffs, personal trainer.", "wpp_b2": "Como posso te ajudar hoje?", "wpp_time": "agora", "wpp_placeholder": "Digite sua mensagem..."}, en: {"nav_home": "Home", "nav_about": "About", "nav_specialties": "Specialties", "nav_modalities": "Services", "nav_testimonials": "Testimonials", "cta_schedule": "Book a consultation", "cta_trial": "Book a trial class", "hero_cta_label": "Choose how you'd like to start your training:", "hero_cta_consultoria": "Online coaching", "hero_cta_experimental": "In-person trial class", "hero_role": "Personal Trainer", "hero_headline": "Your body, your goals.<br><em>Training made for you.</em>", "hero_sub": "Personal trainer with individualized coaching, in person in the ABC Paulista region or online wherever you are in the world.", "about_eyebrow": "About Daniel", "about_title": "Experience, knowledge and dedication in every session.", "about_p1": "I'm a Physical Education professional, graduated from Uniban (2005), with a postgraduate degree in Exercise Physiology, Bodybuilding and Strength Training (2024).", "about_p2": "For over 20 years, I've helped people gain more strength, energy, autonomy and quality of life, respecting the goals and limits of each stage of life.", "about_p3": "Personalized training, with close guidance and results built at your own pace.", "stat_years": "Years in the field", "stat_students": "Students coached", "stat_personal": "Personalized", "tr_eyebrow": "Specialties", "tr_title_1": "Training for", "tr_title_2": "every stage", "c1_tag": "Specialty", "c1_title": "50+ Audience", "c1_desc": "Training designed for those who want more autonomy, energy and quality of life, with safety and progressive evolution.", "c2_tag": "Results", "c2_title": "Strength & Hypertrophy", "c2_desc": "Individualized periodization for muscle and strength gains, respecting your pace and recovery.", "c3_tag": "Weight loss", "c3_title": "Re-education & Health", "c3_desc": "Smart training combined with movement re-education, for those who want to lose weight healthily and without sacrifice.", "c4_tag": "Flexibility", "c4_title": "Outdoor & Online", "c4_desc": "Training wherever you are. Gym, condo, park or home, the coaching never stops.", "plans_eyebrow": "Services", "plans_title": "How I can<br>help you", "plans_lead": "Each option is designed to fit your routine. Talk to me to find the best path for you.", "m1_name": "In person", "m1_title": "In-Person Personal Training", "m1_desc": "Individualized coaching in Santo André, São Caetano and nearby areas. Each session is tailored to your goal for that day.", "m1_f1": "100% personalized training", "m1_f2": "60-minute sessions", "m1_f3": "Close, continuous guidance", "m1_f4": "Initial physical assessment", "m1_btn": "Talk to Daniel", "m2_name": "Online · Worldwide", "m2_title": "Online Coaching", "m2_badge": "Workouts on the TecnoFit app", "m2_desc": "Complete remote coaching. Train wherever you want, with professional guidance and monthly adjustments.", "m2_f1": "Workouts on the TecnoFit app, with exercise videos and your history", "m2_f2": "Personalized training for gym, condo or home", "m2_f3": "Initial assessment + program setup", "m2_f4": "Monthly adjustments as you progress", "m2_f5": "WhatsApp support (reply within 24h)", "m2_btn": "Start now", "how_eyebrow": "Process", "how_title": "How it works", "s1_title": "Let's talk", "s1_desc": "Tell me about your routine, your goals and what's held you back so far. This conversation is worth more than any intake form.", "s2_title": "We define your goals", "s2_desc": "I do a full assessment of your history, limitations and goals. No generic training, I understand what you really need.", "s3_title": "Your training gets direction", "s3_desc": "I build your personalized program, with periodization, cadence, load progression and adaptations for your reality.", "s4_title": "You evolve with guidance", "s4_desc": "I track your progress, adjust whatever's needed and stay by your side at every stage. You don't have to figure out the path alone.", "test_eyebrow": "Real results", "test_title": "What students say", "test_loading": "Loading testimonials...", "cf_eyebrow": "Next step", "cf_title": "YOUR NEXT STEP<br><em>STARTS HERE.</em>", "cf_sub": "Send me a message on WhatsApp or book a trial class, and let's talk about how I can help you evolve.", "cf_btn": "Chat with Daniel", "cf_insta": "Follow on Instagram · @danielnoffspersonal", "footer_privacy": "Privacy policy", "footer_cookies": "Cookie preferences", "wpp_status": "Online now", "wpp_b1": "Hi! 👋 I'm Daniel Noffs, personal trainer.", "wpp_b2": "How can I help you today?", "wpp_time": "now", "wpp_placeholder": "Type your message..."} };
   var waMsg = {"pt": {"presencial": "Olá Daniel! Quero treinar no personal presencial. Como faço pra começar? 🏋️", "online": "Olá Daniel! Quero a consultoria online. Como faço pra começar? 💻", "geral": "Olá Daniel! Cheguei pelo seu site e quero saber mais sobre os treinos. 🔥", "popup": "Olá Daniel! Vi a oferta da Consultoria Online no site e quero começar. Pode me explicar como funciona? 🙌", "chatSuffix": "(enviado pelo chat do site 💬)"}, "en": {"presencial": "Hi Daniel! I want in-person personal training. How do I get started? 🏋️", "online": "Hi Daniel! I want the online coaching. How do I get started? 💻", "geral": "Hi Daniel! I came from your website and I want to know more about training. 🔥", "popup": "Hi Daniel! I saw the Online Coaching offer on the site and I want to start. Can you explain how it works? 🙌", "chatSuffix": "(sent from the website chat 💬)"}};
   var WA_BASE = 'https://wa.me/5511927976943?text=';
   window.dnWaMsg = waMsg;
