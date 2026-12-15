@@ -2421,10 +2421,14 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
 
   // Aparece depois de 20s na página ou quando a pessoa rola metade da página
   // (o que vier primeiro), nunca com o aviso de cookies aberto, e só uma vez por visita.
+  // Só na versão em português: em inglês fica pendente e só abre se voltar pra PT.
   let triggered = false;
+  let pending = false;
+  function isEnglish() { return document.documentElement.lang === 'en'; }
   function bannerOpen() { return !!document.getElementById('dn-consent'); }
   function tryOpen() {
     if (shown) return;
+    if (isEnglish()) { pending = true; return; }
     if (bannerOpen()) { setTimeout(tryOpen, 1000); return; }
     shown = true;
     window.removeEventListener('scroll', onScroll);
@@ -2443,6 +2447,10 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
     setTimeout(trigger, 20000);
     window.addEventListener('scroll', onScroll, { passive: true });
   }
+  document.addEventListener('dn:lang', function () {
+    if (isEnglish()) { closePop(); return; }
+    if (pending) { pending = false; tryOpen(); }
+  });
   if (closeBtn) closeBtn.addEventListener('click', closePop);
   if (backdrop) backdrop.addEventListener('click', closePop);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
@@ -2539,6 +2547,7 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     try { localStorage.setItem('dn_lang', lang); } catch(e){}
+    document.dispatchEvent(new Event('dn:lang'));
   }
   var initial = 'pt';
   try { var sv = localStorage.getItem('dn_lang'); if (sv === 'en' || sv === 'pt') initial = sv; } catch(e){}
