@@ -2401,7 +2401,30 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
     pop.setAttribute('aria-hidden', 'true');
   }
 
-  if (!shown) setTimeout(openPop, 1500);
+  // Aparece depois de 20s na página ou quando a pessoa rola metade da página
+  // (o que vier primeiro), nunca com o aviso de cookies aberto, e só uma vez por visita.
+  let triggered = false;
+  function bannerOpen() { return !!document.getElementById('dn-consent'); }
+  function tryOpen() {
+    if (shown) return;
+    if (bannerOpen()) { setTimeout(tryOpen, 1000); return; }
+    shown = true;
+    window.removeEventListener('scroll', onScroll);
+    openPop();
+  }
+  function trigger() {
+    if (triggered) return;
+    triggered = true;
+    tryOpen();
+  }
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= 0.5) trigger();
+  }
+  if (!shown) {
+    setTimeout(trigger, 20000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   if (closeBtn) closeBtn.addEventListener('click', closePop);
   if (backdrop) backdrop.addEventListener('click', closePop);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
