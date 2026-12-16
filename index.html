@@ -1336,6 +1336,13 @@
   }
   .nav-menu.open a.nav-cta { opacity: 1; transform: none; }
   .nav-menu a.nav-cta:hover { color: #151310; filter: brightness(1.08); }
+  .nav-menu a.nav-cta-outline {
+    margin-top: 14px;
+    background: transparent; color: var(--yellow);
+    border: 2px solid var(--yellow); padding: 14px 38px;
+    transition: opacity 0.5s ease 0.52s, transform 0.5s ease 0.52s, background 0.2s, color 0.2s;
+  }
+  .nav-menu a.nav-cta-outline:hover { background: var(--yellow); color: #151310; filter: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -1389,6 +1396,7 @@
     <li><a href="#testimonials" data-nav data-i18n="nav_testimonials">Depoimentos</a></li>
   </ul>
   <a class="nav-cta" href="diagnostico.html" data-i18n="cta_schedule">Agendar consultoria</a>
+  <a class="nav-cta nav-cta-outline" href="https://calendar.app.google/BgynngEF9CNibMNm9" target="_blank" rel="noopener" data-i18n="cta_trial">Agendar aula experimental</a>
 </nav>
 
 <!-- ═══════════════════════════════════════
@@ -2504,8 +2512,7 @@ document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(
       setTimeout(function () { scrollToTarget(href); }, 180);
     });
   });
-  const cta = menu.querySelector('.nav-cta');
-  if (cta) cta.addEventListener('click', closeMenu);
+  menu.querySelectorAll('.nav-cta').forEach(function (c) { c.addEventListener('click', closeMenu); });
   const logo = header.querySelector('.site-logo');
   if (logo) logo.addEventListener('click', function (e) { e.preventDefault(); scrollToTarget('#top'); });
 
